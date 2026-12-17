@@ -21,3 +21,6 @@ learning_log/
 mlflow.db
 mlruns/
 mlartifacts/
+
+# 第9回：手元に clone した open-quri（教材インデックス・.env を含むので管理外）
+open-quri/
