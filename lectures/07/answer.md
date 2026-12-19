@@ -161,7 +161,7 @@
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：後で行う（予定の時期：宿題の締め切り直後）
-  - 片付けが終わったら、その結果（下の 2 項目）と、片付けが終わった旨をこの answer.md に記載する予定。
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+- 片付けの状況：済（2026-12-19。`terraform plan -destroy` で削除対象が 36 件・追加と変更が 0 件であることを確かめてから実行）
+- `terraform destroy` の最後の行：`Destroy complete! Resources: 36 destroyed.`
+- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：`バケット simplechat-tfstate-************-us-east-1 を削除しました。`
+- 補足：Codespaces ではなくローカルの WSL から実行した。WSL の DNS では terraform だけが名前解決に失敗するため、実行中だけ DNS を 8.8.8.8 にして実行した。削除後、aws CLI で S3・CloudFront・Lambda・API Gateway・Cognito・CloudWatch Logs に simplechat のリソースが残っていないことを確認した。
